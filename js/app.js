@@ -148,6 +148,9 @@ function renderAll() {
     renderHomeTab();
     renderRecordsTab();
     updateAnalysisTab();
+    if (window.Assistant && typeof window.Assistant.onDataChanged === 'function') {
+        window.Assistant.onDataChanged();
+    }
     if (window.lucide) {
         lucide.createIcons();
     }
@@ -1267,10 +1270,10 @@ function switchTab(tabId) {
     // Sayfa değiştirildiğinde anında en yukarı kaydır (mobil zıplamayı ve alt bar kaymasını önler)
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
-    // Analiz ve Ayarlar sekmesinde FAB (+) butonunu gizle, diğerlerinde göster
+    // Analiz, Asistan ve Ayarlar sekmesinde FAB (+) butonunu gizle, diğerlerinde göster
     const fab = document.getElementById('fabAddBtn');
     if (fab) {
-        fab.style.display = (tabId === 'tab-settings' || tabId === 'tab-analysis') ? 'none' : 'flex';
+        fab.style.display = (tabId === 'tab-settings' || tabId === 'tab-analysis' || tabId === 'tab-assistant') ? 'none' : 'flex';
     }
 
     // Üst başlıktaki Hızlı Kayıt Ekle (+) butonunu da Analiz ve Ayarlar sekmesinde gizle
@@ -1285,6 +1288,10 @@ function switchTab(tabId) {
         renderRecordsTab();
     } else if (tabId === 'tab-home') {
         renderHomeTab();
+    } else if (tabId === 'tab-assistant') {
+        if (window.Assistant && typeof window.Assistant.onTabOpen === 'function') {
+            window.Assistant.onTabOpen();
+        }
     } else if (tabId === 'tab-settings') {
         updateGDriveUIState();
     }
@@ -1751,5 +1758,34 @@ function getDueStatus(dueDateStr, isPaid) {
         };
     }
 }
+
+// Asistan ve dış modüller için güvenli uygulama köprüsü
+window.AppBridge = {
+    getState: () => AppState,
+    CATEGORY_META,
+    loadData,
+    setupYearMonthSelectors,
+    renderAll,
+    triggerAutoSync,
+    switchTab,
+    openRecordModal,
+    openDetailModal,
+    formatCurrency,
+    formatDateTR,
+    getDueStatus,
+    applySettingsToDOM,
+    setPeriod: (year, month) => {
+        if (year) AppState.selectedYear = parseInt(year, 10);
+        if (month === 'all') {
+            AppState.recordsMonthFilter = 'all';
+        } else if (month) {
+            const m = parseInt(month, 10);
+            AppState.selectedMonth = m;
+            AppState.recordsMonthFilter = m;
+        }
+        setupYearMonthSelectors();
+        renderAll();
+    }
+};
 })();
 

@@ -366,7 +366,52 @@
             </div>
         </section>
 
-        <!-- ==================== 4. SEKME: AYARLAR ==================== -->
+        <!-- ==================== 4. SEKME: ASİSTAN ==================== -->
+        <section id="tab-assistant" class="tab-pane">
+            <div class="assistant-shell">
+                <div class="assistant-header-card">
+                    <div class="assistant-header-left">
+                        <div class="assistant-avatar-badge">
+                            <i data-lucide="sparkles"></i>
+                        </div>
+                        <div>
+                            <div class="assistant-title-row">
+                                <h2 class="assistant-title">Akıllı Asistan</h2>
+                                <span class="assistant-status-pill">
+                                    <span class="assistant-status-dot"></span> Hazır
+                                </span>
+                            </div>
+                            <div class="assistant-subtitle" id="assistantPeriodBadge">
+                                Aktif Dönem: Aralık 2026 • Çevrimdışı
+                            </div>
+                        </div>
+                    </div>
+                    <button class="icon-btn assistant-clear-btn" id="btnAssistantClear" title="Sohbeti Temizle">
+                        <i data-lucide="trash-2" style="width: 17px; height: 17px;"></i>
+                    </button>
+                </div>
+
+                <div class="assistant-messages" id="assistantMessages">
+                    <!-- Mesajlar JavaScript tarafından doldurulur -->
+                </div>
+
+                <div class="assistant-quick-chips" id="assistantQuickChips">
+                    <button type="button" class="assistant-chip" data-prompt="Bu ay durumum ne?">📊 Bu ay özet</button>
+                    <button type="button" class="assistant-chip" data-prompt="Ödenmemiş faturalar neler?">⏳ Kalan borçlar</button>
+                    <button type="button" class="assistant-chip" data-prompt="Geçen ayla karşılaştır">📈 Geçen ayla kıyasla</button>
+                    <button type="button" class="assistant-chip" data-prompt="Neler yapabilirsin?">💡 Komutlar</button>
+                </div>
+
+                <div class="assistant-input-bar">
+                    <textarea id="assistantInput" class="assistant-input" rows="1" placeholder="Örn: Elektrik faturası 850 TL ekle..." enterkeyhint="send"></textarea>
+                    <button type="button" class="assistant-send-btn" id="btnAssistantSend" title="Gönder">
+                        <i data-lucide="send" style="width: 18px; height: 18px;"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. SEKME: AYARLAR ==================== -->
         <section id="tab-settings" class="tab-pane">
             <div class="section-title-row" style="margin-top: 0;">
                 <h2 class="section-title"><i data-lucide="sliders"></i> Ayarlar ve Özelleştirme</h2>
@@ -594,7 +639,7 @@
     </button>
 
     <!-- Sabit Alt Menü (Bottom Navigation Bar) -->
-    <!-- Sıralama zorunlu olarak: 1. Ana Sayfa, 2. Kayıtlar, 3. Analiz, 4. Ayarlar -->
+    <!-- Sıralama: 1. Ana Sayfa, 2. Kayıtlar, 3. Analiz, 4. Asistan, 5. Ayarlar -->
     <nav class="bottom-nav">
         <button class="nav-item active" data-tab="tab-home">
             <i data-lucide="home"></i>
@@ -607,6 +652,10 @@
         <button class="nav-item" data-tab="tab-analysis">
             <i data-lucide="pie-chart"></i>
             <span>Analiz</span>
+        </button>
+        <button class="nav-item" data-tab="tab-assistant">
+            <i data-lucide="sparkles"></i>
+            <span>Asistan</span>
         </button>
         <button class="nav-item" data-tab="tab-settings">
             <i data-lucide="settings"></i>
@@ -871,5 +920,6 @@
     <script src="js/analytics.js"></script>
     <script src="js/google-drive.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/assistant.js"></script>
 </body>
 </html>
